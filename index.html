@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>টিকেট ফাইন্ডার ইন ঢাকা</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #a8e063, #56ab2f);
+      color: #333;
+    }
+    header {
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+    h1 { margin: 0; font-size: 1.8rem; }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: rgba(255,255,255,0.95);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    select, button {
+      width: 100%;
+      max-width: 400px;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    button {
+      background-color: #2E8B57;
+      color: white;
+      cursor: pointer;
+      border: none;
+      margin-top: 12px;
+      transition: 0.3s;
+    }
+    button:hover { background-color: #1e593b; }
+    .ticket-info {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #0b3;
+    }
+    .transport-img {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .transport-img img {
+      width: 150px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>টিকেট ফাইন্ডার ইন ঢাকা</h1>
+  </header>
+
+  <div class="container">
+    <label for="from">কোথা থেকে:</label>
+    <select id="from">
+      <option value="">--স্থান নির্বাচন করুন--</option>
+      <option value="gulshan">গুলশান</option>
+      <option value="motijheel">মতিঝিল</option>
+      <option value="uttara">উত্তরা</option>
+      <option value="mirpur">মিরপুর</option>
+    </select>
+
+    <label for="to">কোথায় যাবেন:</label>
+    <select id="to">
+      <option value="">--স্থান নির্বাচন করুন--</option>
+      <option value="gulshan">গুলশান</option>
+      <option value="motijheel">মতিঝিল</option>
+      <option value="uttara">উত্তরা</option>
+      <option value="mirpur">মিরপুর</option>
+    </select>
+
+    <label for="type">ভাড়া ধরন:</label>
+    <select id="type">
+      <option value="">--ধরন নির্বাচন করুন--</option>
+      <option value="child">চাইল্ড</option>
+      <option value="student">স্টুডেন্ট</option>
+      <option value="adult">এডাল্ট</option>
+    </select>
+
+    <label for="transport">পরিবহন:</label>
+    <select id="transport">
+      <option value="">--পরিবহন নির্বাচন করুন--</option>
+      <option value="bus">বাস</option>
+      <option value="metro">মেট্রো</option>
+    </select>
+
+    <button id="calcBtn">টিকেট মূল্য দেখুন</button>
+
+    <div class="ticket-info" id="ticketInfo"></div>
+
+    <div class="transport-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Dhaka_Bus.jpg" alt="Bus">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Dhaka_Metro_Rail.jpg" alt="Metro">
+    </div>
+  </div>
+
+  <script>
+    // বেস ভাড়া ধরা হলো ৮০ টাকা
+    const baseFare = 80;
+
+    function calculateFare() {
+      const from = document.getElementById('from').value;
+      const to = document.getElementById('to').value;
+      const type = document.getElementById('type').value;
+      const transport = document.getElementById('transport').value;
+      const ticketInfo = document.getElementById('ticketInfo');
+
+      if (!from || !to || !type || !transport) {
+        ticketInfo.textContent = "সকল তথ্য নির্বাচন করুন!";
+        ticketInfo.style.color = "#b01212";
+        return;
+      }
+
+      if (from === to) {
+        ticketInfo.textContent = "যাত্রা শুরু ও শেষ একই স্থান হতে পারবে না!";
+        ticketInfo.style.color = "#b01212";
+        return;
+      }
+
+      let fare = baseFare;
+
+      // পরিবহন অনুযায়ী (মেট্রো ২০% বেশি)
+      if (transport === "metro") fare *= 1.2;
+
+      // চাইল্ড বা স্টুডেন্ট অর্ধেক
+      if (type === "child" || type === "student") fare /= 2;
+
+      // সর্বাধিক ১০০ টাকা
+      if (fare > 100) fare = 100;
+
+      fare = Math.round(fare);
+
+      ticketInfo.style.color = "#0b3";
+      ticketInfo.textContent = আপনার টিকেটের মূল্য: ${fare} টাকা;
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', calculateFare);
+  </script>
+</body>
+</html>
